@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — AuthVault</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="glow glow-1"></div>
+
+  <div class="dashboard">
+    <nav class="dash-nav">
+      <div class="logo-sm">⬡ AuthVault</div>
+      <button class="btn-logout" onclick="logout()">Sign Out →</button>
+    </nav>
+    <div class="dash-body">
+      <div class="welcome-card">
+        <div class="avatar" id="avatar">?</div>
+        <div>
+          <h2 id="dash-name">Loading...</h2>
+          <p id="dash-email" class="dash-sub">—</p>
+        </div>
+      </div>
+      <div class="dash-stats">
+        <div class="stat-card">
+          <span class="stat-num">1</span>
+          <span class="stat-label">Active Session</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="joined-date">—</span>
+          <span class="stat-label">Member Since</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">✓</span>
+          <span class="stat-label">Verified</span>
+        </div>
+      </div>
+      <p class="dash-note">You are securely logged in via JWT authentication.</p>
+    </div>
+  </div>
+
+  <script>
+    const token = localStorage.getItem('token');
+    if (!token) window.location.href = 'login.html';
+
+    fetch('/api/me', {
+      headers: { 'Authorization': 'Bearer ' + token }
+    })
+    .then(r => r.json())
+    .then(data => {
+      if (data.error) { localStorage.clear(); window.location.href = 'login.html'; return; }
+      document.getElementById('dash-name').textContent = data.name;
+      document.getElementById('dash-email').textContent = data.email;
+      document.getElementById('avatar').textContent = data.name[0].toUpperCase();
+      document.getElementById('joined-date').textContent = new Date(data.createdAt).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+    })
+    .catch(() => { localStorage.clear(); window.location.href = 'login.html'; });
+
+    function logout() {
+      localStorage.removeItem('token');
+      window.location.href = 'login.html';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login — AuthVault</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+
+  <div class="container">
+    <div class="card" id="card">
+      <div class="card-header">
+        <div class="logo">⬡</div>
+        <h1>AuthVault</h1>
+        <p class="subtitle">Welcome back. Sign in to continue.</p>
+      </div>
+
+      <div class="tab-switcher">
+        <button class="tab active" onclick="switchTab('login')">Login</button>
+        <button class="tab" onclick="switchTab('register')">Register</button>
+        <div class="tab-indicator" id="tab-indicator"></div>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="login-form" class="form active" onsubmit="handleLogin(event)">
+        <div class="field">
+          <label>Email</label>
+          <div class="input-wrap">
+            <span class="icon">✉</span>
+            <input type="email" id="login-email" placeholder="you@example.com" required />
+          </div>
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <div class="input-wrap">
+            <span class="icon">🔒</span>
+            <input type="password" id="login-password" placeholder="••••••••" required />
+            <span class="toggle-pass" onclick="togglePass('login-password', this)">👁</span>
+          </div>
+        </div>
+        <div class="forgot"><a href="#">Forgot password?</a></div>
+        <button type="submit" class="btn-primary">
+          <span class="btn-text">Sign In</span>
+          <span class="btn-loader" style="display:none">⟳</span>
+        </button>
+        <div id="login-msg" class="msg"></div>
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form id="register-form" class="form" onsubmit="handleRegister(event)">
+        <div class="field">
+          <label>Full Name</label>
+          <div class="input-wrap">
+            <span class="icon">◈</span>
+            <input type="text" id="reg-name" placeholder="John Doe" required />
+          </div>
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <div class="input-wrap">
+            <span class="icon">✉</span>
+            <input type="email" id="reg-email" placeholder="you@example.com" required />
+          </div>
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <div class="input-wrap">
+            <span class="icon">🔒</span>
+            <input type="password" id="reg-password" placeholder="Min. 6 characters" required />
+            <span class="toggle-pass" onclick="togglePass('reg-password', this)">👁</span>
+          </div>
+          <div class="strength-bar"><div id="strength-fill"></div></div>
+        </div>
+        <button type="submit" class="btn-primary">
+          <span class="btn-text">Create Account</span>
+          <span class="btn-loader" style="display:none">⟳</span>
+        </button>
+        <div id="reg-msg" class="msg"></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
